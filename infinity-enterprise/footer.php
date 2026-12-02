@@ -1,7 +1,7 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 </main>
 <footer class="site-footer"><div class="wrap footer-grid"><div>
-<?php $logo = get_theme_mod('infinity_dark_logo'); if ($logo) { echo wp_get_attachment_image($logo, 'medium', false, ['class' => 'footer-logo', 'alt' => get_bloginfo('name')]); } else { infinity_brand(); } ?>
+<?php $logo = get_theme_mod('infinity_dark_logo'); if ($logo) { echo wp_get_attachment_image($logo, 'medium', false, ['class' => 'footer-logo', 'alt' => get_bloginfo('name')]); } else { ?><a class="footer-brand" href="<?php echo esc_url(home_url('/')); ?>"><img class="footer-logo" src="<?php echo esc_url(get_theme_file_uri('/assets/images/iloc-lockup-light.svg')); ?>" width="520" height="96" alt="<?php echo esc_attr(get_bloginfo('name')); ?>"></a><?php } ?>
 <p><?php echo esc_html(get_theme_mod('infinity_company_description', __('Engineering dependable digital systems. Building lasting partnerships.', 'infinity-enterprise'))); ?></p>
 <div class="social-links"><?php foreach (['linkedin' => 'LinkedIn', 'github' => 'GitHub'] as $key => $label) { $url = get_theme_mod('infinity_' . $key); if ($url) { echo '<a href="' . esc_url($url) . '">' . esc_html($label) . ' ↗</a>'; } } ?></div>
 </div><div><h2><?php esc_html_e('Explore', 'infinity-enterprise'); ?></h2><?php wp_nav_menu(['theme_location' => 'footer', 'container' => false, 'fallback_cb' => 'infinity_fallback_menu']); ?></div>

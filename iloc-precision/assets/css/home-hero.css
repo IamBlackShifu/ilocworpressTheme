@@ -1,0 +1,55 @@
+.precision-hero-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.precision-hero-copy {
+    max-width: min(100%, 53rem);
+}
+
+.precision-hero h1 {
+    font-size: clamp(2rem, 4.1vw, 4.5rem);
+    line-height: 1.07;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+}
+
+.precision-hero .precision-actions {
+    flex-wrap: wrap;
+}
+
+.precision-hero .precision-disciplines {
+    position: static;
+    flex-wrap: wrap;
+    margin-top: clamp(2rem, 4vw, 4rem);
+    white-space: normal;
+}
+
+@media (max-width: 780px) {
+    .precision-hero,
+    .precision-hero-inner {
+        min-height: 0;
+    }
+
+    .precision-hero-inner {
+        padding-bottom: clamp(12rem, 48vw, 22rem);
+    }
+
+    .precision-hero h1 {
+        font-size: clamp(1.9rem, 6.8vw, 3rem);
+    }
+
+    .precision-hero-art {
+        height: clamp(12rem, 48vw, 22rem);
+    }
+
+    .precision-hero::before {
+        background: linear-gradient(180deg, #f7f8fa 0%, #f7f8fa 54%, transparent 88%);
+    }
+
+    .precision-hero .precision-disciplines span:not(.precision-slashes) {
+        display: inline;
+    }
+}

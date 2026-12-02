@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Infinity Content
  * Description: Portable company content, editable collection blocks and an opt-in starter-page installer for Infinity Enterprise.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later

@@ -1,0 +1,86 @@
+.home .site-header {
+    width: 100%;
+    margin: 0;
+    border-bottom: 1px solid #dbe4ee;
+    background: #f5f9fe;
+}
+
+.home .header-cta, .home .precision-actions .precision-button { border-radius: .65rem; }
+.home .precision-actions .precision-text-link {
+    padding: .45rem 1rem;
+    border: 1px solid #8397ae;
+    border-radius: .65rem;
+}
+
+.precision-services-grid {
+    grid-template-columns: minmax(0, .66fr) minmax(0, 1.65fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.precision-services .precision-services-intro h2 {
+    font-size: clamp(2.3rem, 3.5vw, 4rem);
+    line-height: 1;
+    text-transform: none;
+}
+
+.precision-services .precision-service-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.precision-services .precision-service-row {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 13rem;
+    align-items: center;
+    padding: 1.25rem;
+    overflow: hidden;
+    border: 1px solid #66839f;
+    border-radius: .9rem;
+    background: #081829;
+}
+
+.precision-service-row > img {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.precision-service-row::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, #081829 12%, #081829ed 52%, #08182950);
+}
+
+.precision-service-card-copy { max-width: 17rem; }
+.precision-service-card-copy .service-icon { margin-bottom: .75rem; }
+.precision-work .content-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #fff;
+}
+.precision-work .content-card .card-image { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+.precision-work .content-card .card-image::after { display: none; }
+.precision-work .content-card .card-body { position: relative; padding: 1.25rem; color: #182235; }
+.precision-work .content-card .card-body :is(h3, p, a, .eyebrow) { color: #182235; }
+
+@media (max-width: 780px) {
+    .precision-services-grid { grid-template-columns: minmax(0, 1fr); }
+    .precision-services { padding-block: 3.5rem; }
+}
+
+@media (max-width: 520px) {
+    .precision-services .precision-service-list { grid-template-columns: minmax(0, 1fr); }
+    .precision-services .precision-service-row { min-height: 10.5rem; }
+    .home .precision-section { padding-block: 3rem; }
+}

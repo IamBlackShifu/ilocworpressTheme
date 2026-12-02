@@ -1,3 +1,16 @@
 ﻿.qa/
 node_modules/
 *.log
+
+# Generated WordPress release archives and extracted packages
+*.zip
+/packages/*
+!/packages/CURRENT-INSTALLATION.txt
+
+# Local configuration and operating-system files
+.env
+.env.*
+!.env.example
+wp-config.php
+.DS_Store
+Thumbs.db

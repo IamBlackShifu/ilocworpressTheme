@@ -17,8 +17,9 @@ add_action('after_setup_theme', function () {
 });
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('infinity-fonts', get_theme_file_uri('/assets/fonts/fonts.css'), [], '1.0.0');
-    wp_enqueue_style('infinity-enterprise', get_theme_file_uri('/assets/css/main.css'), ['infinity-fonts'], '1.0.0');
-    wp_enqueue_script('infinity-enterprise', get_theme_file_uri('/assets/js/main.js'), [], '1.0.0', ['strategy' => 'defer', 'in_footer' => true]);
+    wp_enqueue_style('infinity-enterprise', get_theme_file_uri('/assets/css/main.css'), ['infinity-fonts'], '1.2.2');
+    wp_enqueue_style('infinity-refactor', get_theme_file_uri('/assets/css/refactor.css'), ['infinity-enterprise'], '1.2.2');
+    wp_enqueue_script('infinity-enterprise', get_theme_file_uri('/assets/js/main.js'), [], '1.2.2', ['strategy' => 'defer', 'in_footer' => true]);
     if (is_singular() && comments_open() && get_option('thread_comments')) { wp_enqueue_script('comment-reply'); }
 });
 add_action('enqueue_block_editor_assets', function () {
@@ -32,8 +33,12 @@ function infinity_page_url($slug) {
     return $page ? get_permalink($page) : home_url('/' . $slug . '/');
 }
 function infinity_brand() {
-    if (has_custom_logo()) { the_custom_logo(); }
-    else { ?><a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php esc_attr_e('Infinity Lines of Code — Home', 'infinity-enterprise'); ?>"><span class="brand-symbol" aria-hidden="true">∞</span><span>INFINITY<span class="brand-small">LINES OF CODE</span></span></a><?php }
+    ?>
+    <a class="brand brand-image" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php esc_attr_e('Infinity Lines of Code — Home', 'infinity-enterprise'); ?>">
+        <img class="brand-logo brand-logo-dark" src="<?php echo esc_url(get_theme_file_uri('/assets/images/iloc-lockup-dark.svg')); ?>" width="520" height="96" alt="">
+        <img class="brand-logo brand-logo-light" src="<?php echo esc_url(get_theme_file_uri('/assets/images/iloc-lockup-light.svg')); ?>" width="520" height="96" alt="">
+    </a>
+    <?php
 }
 function infinity_fallback_menu() {
     echo '<ul class="menu">';
@@ -42,12 +47,31 @@ function infinity_fallback_menu() {
     echo '</ul>';
 }
 
-// Add intrinsic dimensions at render time without invalidating editable image blocks.
+// Upgrade legacy pattern artwork at render time so existing pages receive the
+// editorial photography without destructive database migrations.
 add_filter('render_block_core/image', function ($html) {
+    if (!class_exists('WP_HTML_Tag_Processor')) {
+        return $html;
+    }
     $processor = new WP_HTML_Tag_Processor($html);
     if ($processor->next_tag('img')) {
         $src = $processor->get_attribute('src');
-        if (is_string($src) && str_starts_with($src, get_theme_file_uri('/assets/images/')) && str_ends_with($src, '.svg')) {
+        $legacy = [
+            'hero.svg' => ['editorial/hero-enterprise.webp', 1536, 1024, __('Technology consultants reviewing secure digital infrastructure', 'infinity-enterprise')],
+            'about.svg' => ['editorial/about-team.webp', 1400, 1050, __('Technology team reviewing a system architecture', 'infinity-enterprise')],
+            'contact.svg' => ['editorial/contact-consultation.webp', 1400, 1050, __('Technology consultant listening during a project discussion', 'infinity-enterprise')],
+            'cybersecurity.svg' => ['editorial/cybersecurity.webp', 1400, 876, __('Cybersecurity analyst reviewing infrastructure risk', 'infinity-enterprise')],
+            'software.svg' => ['editorial/software-engineering.webp', 1400, 876, __('Software engineers reviewing application architecture', 'infinity-enterprise')],
+            'cloud.svg' => ['editorial/cloud-infrastructure.webp', 1400, 876, __('Infrastructure engineer inspecting a data centre', 'infinity-enterprise')],
+        ];
+        $filename = is_string($src) ? wp_basename(wp_parse_url($src, PHP_URL_PATH)) : '';
+        if (isset($legacy[$filename])) {
+            [$asset, $width, $height, $alt] = $legacy[$filename];
+            $processor->set_attribute('src', get_theme_file_uri('/assets/images/' . $asset));
+            $processor->set_attribute('width', (string) $width);
+            $processor->set_attribute('height', (string) $height);
+            $processor->set_attribute('alt', $alt);
+        } elseif (is_string($src) && strpos($src, get_theme_file_uri('/assets/images/')) === 0 && substr($src, -4) === '.svg') {
             $processor->set_attribute('width', '800');
             $processor->set_attribute('height', '640');
         }

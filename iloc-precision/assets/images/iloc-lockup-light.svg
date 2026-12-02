@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="96" viewBox="0 0 520 96" role="img" aria-labelledby="title">
+  <title id="title">Infinity Lines of Code</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 21 13 48l22 27" stroke="#38c7ef" stroke-width="13"/>
+    <path d="m63 21 22 27-22 27" stroke="#38c7ef" stroke-width="13"/>
+    <path d="m57 13-16 70" stroke="#F8FAFC" stroke-width="8"/>
+  </g>
+  <g fill="#F8FAFC" font-family="Manrope,Inter,Arial,sans-serif">
+    <text x="112" y="47" font-size="32" font-weight="750" letter-spacing="-.6">Infinity Lines</text>
+    <text x="114" y="72" font-size="15" font-weight="650" letter-spacing="5.2">OF CODE</text>
+  </g>
+</svg>

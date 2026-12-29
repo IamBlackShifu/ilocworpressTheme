@@ -1,10 +1,6 @@
-CURRENT INSTALLATION FILES
+CURRENT LOGO UPDATE
 
-Theme: iloc-precision-2.5.8.zip
-Plugin: iloc-core-1.3.3.zip
+Upload only: iloc-precision-2.5.9.zip
 
-Installation order:
-1. Install and activate iloc-core-1.3.3.zip
-2. Install and activate iloc-precision-2.5.8.zip
-
-Do not install any other ZIP in this directory.
+The ILOC Core plugin is unchanged; do not reinstall it for this logo fix.
+WordPress pages, media, and Customizer settings are stored outside the theme files and are not replaced by this theme update.

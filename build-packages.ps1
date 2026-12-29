@@ -33,11 +33,11 @@ function Build-Zip {
     }
 }
 
-Build-Zip -ContentFolder (Join-Path $temp 'iloc-precision') -Output (Join-Path $packages 'iloc-precision-2.5.8.zip')
+Build-Zip -ContentFolder (Join-Path $temp 'iloc-precision') -Output (Join-Path $packages 'iloc-precision-2.5.9.zip')
 Build-Zip -ContentFolder (Join-Path $temp 'iloc-core') -Output (Join-Path $packages 'iloc-core-1.3.3.zip')
 
 Remove-Item -LiteralPath $temp -Recurse -Force
 
 Get-ChildItem -Path $packages -Filter '*.zip' |
-    Where-Object { $_.Name -in @('iloc-precision-2.5.8.zip', 'iloc-core-1.3.3.zip') } |
+    Where-Object { $_.Name -in @('iloc-precision-2.5.9.zip', 'iloc-core-1.3.3.zip') } |
     Select-Object Name, Length

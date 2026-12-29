@@ -72,10 +72,20 @@ add_filter('the_content', function ($content) {
 }, 25);
 
 function infinity_brand($on_dark = false) {
-    $file = $on_dark ? 'iloc-original-light.png' : 'iloc-original-dark.png';
+    $logo = '';
+    if (!$on_dark) {
+        $custom_logo_id = absint(get_theme_mod('custom_logo'));
+        if ($custom_logo_id) {
+            $logo = wp_get_attachment_image($custom_logo_id, 'full', false, ['class' => 'brand-logo iloc-custom-logo', 'alt' => '']);
+        }
+    }
+    if (!$logo) {
+        $file = $on_dark ? 'iloc-custom-logo-light.png' : 'iloc-custom-logo-dark.png';
+        $logo = '<img class="brand-logo iloc-theme-logo" src="' . esc_url(get_theme_file_uri('/assets/images/precision/' . $file)) . '" width="2172" height="724" alt="" decoding="async">';
+    }
     ?>
     <a class="brand iloc-horizontal-lockup" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php esc_attr_e('Infinity Lines of Code — Home', 'infinity-enterprise'); ?>">
-        <img src="<?php echo esc_url(get_theme_file_uri('/assets/images/precision/' . $file)); ?>" width="391" height="375" alt="">
+        <?php echo $logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress attachment markup or escaped theme asset markup. ?>
     </a>
     <?php
 }

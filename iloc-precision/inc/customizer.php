@@ -16,7 +16,7 @@ add_action('customize_register', function ($wp_customize) {
         $wp_customize->add_control('infinity_' . $key, ['section' => 'infinity_company', 'label' => $field[0], 'type' => $field[1]]);
     }
     $wp_customize->add_setting('infinity_dark_logo', ['sanitize_callback' => 'absint']);
-    $wp_customize->add_control(new WP_Customize_Media_Control($wp_customize, 'infinity_dark_logo', ['label' => __('Logo for dark backgrounds', 'infinity-enterprise'), 'section' => 'infinity_company', 'mime_type' => 'image']));
+    $wp_customize->add_control(new WP_Customize_Media_Control($wp_customize, 'infinity_dark_logo', ['label' => __('Footer logo for dark backgrounds', 'infinity-enterprise'), 'section' => 'infinity_company', 'mime_type' => 'image']));
 });
 function infinity_contact_details() {
     $email = get_theme_mod('infinity_email', 'info@infinitylinesofcode.com'); $phone = get_theme_mod('infinity_phone'); $address = get_theme_mod('infinity_address');

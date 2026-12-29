@@ -5,13 +5,13 @@ This delivery contains a classic PHP WordPress theme with native block patterns 
 ## Install on staging
 
 1. Back up the existing database, wp-content directory, uploads, configuration and redirects. Verify that the backup can be restored. Work on an isolated staging copy; block indexing and outgoing production email.
-2. In Plugins → Add New → Upload Plugin, install `packages/iloc-core-1.1.0.zip` and activate it.
-3. In Appearance → Themes → Add New → Upload Theme, install `packages/iloc-precision-2.0.0.zip` and activate it. Use WordPress 6.6+ and PHP 8.1+; use maintained versions for production.
+2. Install and activate `packages/iloc-core-1.3.3.zip` only if ILOC Core is not already installed and active.
+3. In Appearance → Themes → Add New → Upload Theme, install `packages/iloc-precision-2.5.9.zip` and activate it. For the logo-only update, upload this theme ZIP and leave the existing ILOC Core plugin in place. Use WordPress 6.6+ and PHP 8.1+; use maintained versions for production.
 4. WordPress theme ZIPs contain one outer folder, `iloc-precision/`, with `style.css`, `functions.php`, assets and PHP files inside it. Do not extract and rezip the folder itself as a new outer package; upload the canonical ZIP unchanged.
 4. Optionally visit Appearance → Infinity setup → Create missing starter drafts. This creates 13 pages (including six services and Insights), six article categories, four project service categories, four unapproved client drafts and two unverified product drafts. It does not change existing pages, menus, Reading settings or published content. Repeating setup skips existing paths. Renaming or deleting starter paths can cause them to be created again.
 5. Review all copy, including the proposed mission and vision. Publish approved pages. In Settings → Reading choose **A static page**, set **Homepage** to Home, and set **Posts page** to Insights. Until this is configured, the theme deliberately shows its enterprise homepage at the site root instead of exposing the article archive as the homepage.
 6. In Appearance → Menus, create and assign Primary, Footer and Legal menus. Add Home, About Us, Services, Solutions, Our Work, Insights and Contact. Assign a reviewed privacy page through Settings → Privacy. Add cookie and terms pages only when applicable, with reviewed copy. No legal documents are fabricated.
-7. The header uses the bundled, resolution-independent Infinity horizontal SVG lockup. In Appearance → Customize → Infinity company settings, optionally add an approved footer logo plus the business email, phone, address, company description, social URLs and Contact Form 7 ID. Blank contact details and social URLs are omitted.
+7. Change the header logo in **Appearance → Customize → Site Identity → Logo**. The header uses the uploaded WordPress logo when set; otherwise it uses the supplied ILOC dark logo. For the dark footer, optionally upload the light logo in **Appearance → Customize → Infinity company settings → Footer logo for dark backgrounds**. Existing Customizer choices remain in WordPress when updating this theme.
 8. Save Settings → Permalinks. Verify all old URLs against the migration inventory before launch.
 
 ## Editing pages

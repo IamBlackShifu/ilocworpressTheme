@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.9 - 2026-12-29
+
+- Wired the standard WordPress Site Identity logo setting into the site header.
+- Included the supplied dark and light logo files as matching header/footer defaults; the separate footer logo remains editable in Infinity company settings.
+- Preserved existing page content, Customizer settings and the companion plugin.
+
 ## 2.5.0 - 2026-11-24
 
 - Rebuilt all six service pages as consistent commercial landing pages with precise positioning, capability descriptions and outcome-focused copy.
